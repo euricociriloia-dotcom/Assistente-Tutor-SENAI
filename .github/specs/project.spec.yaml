@@ -1,0 +1,158 @@
+spec_version: "1.0"
+project:
+  name: "Assistente EaD SENAI"
+  baseline_version: "2.8.2"
+  type: "browser_extension"
+  manifest: 3
+  language: "pt-BR"
+  runtime:
+    browsers: ["Chrome", "Microsoft Edge"]
+    minimum_chrome_version: 102
+  hosts:
+    - "https://ead.fieg.com.br/*"
+    - "https://ead.senai.br/*"
+
+mission: >-
+  Apoiar o tutor no acompanhamento do curso e da Unidade Curricular,
+  consolidando atividades, entregas, correções, notas, riscos, comunicação,
+  fechamento e diagnóstico, sem substituir a revisão humana.
+
+invariants:
+  - id: INV-001
+    rule: "Ausência de informação nunca deve ser convertida em zero."
+  - id: INV-002
+    rule: "Nota zero é uma nota válida."
+  - id: INV-003
+    rule: "Zero correções pendentes só pode ser confirmado com cobertura suficiente."
+  - id: INV-004
+    rule: "Mensagens nunca são enviadas automaticamente."
+  - id: INV-005
+    rule: "Notas e configurações do Moodle não são alteradas."
+  - id: INV-006
+    rule: "Senha, cookie e token não são coletados ou armazenados."
+  - id: INV-007
+    rule: "Dados são isolados por host e courseId."
+  - id: INV-008
+    rule: "Toda coleta parcial deve ser marcada e explicada."
+
+personas:
+  - id: tutor
+    status: current
+    capabilities:
+      - "analisar curso e UC"
+      - "acompanhar atividades"
+      - "acompanhar alunos"
+      - "emitir relatório de notas"
+      - "preparar comunicação"
+      - "conferir fechamento"
+  - id: monitor
+    status: future
+  - id: coordenacao
+    status: future
+
+modules:
+  - id: shell
+    tabs: ["hoje", "curso", "alunos", "atividades", "notas", "fechamento", "historico", "diagnostico"]
+  - id: course_context
+  - id: activities
+  - id: students
+  - id: gradebook
+  - id: communications
+  - id: closure
+  - id: history
+  - id: diagnostics
+  - id: storage
+  - id: adapters
+
+settings:
+  analysisMode:
+    type: enum
+    values: ["quick", "complete"]
+    default: "complete"
+  maxAssignments:
+    type: integer
+    default: 50
+  maxParticipants:
+    type: integer
+    default: 500
+  requestConcurrency:
+    type: integer
+    default: 2
+  requestDelayMs:
+    type: integer
+    default: 180
+  requestTimeoutMs:
+    type: integer
+    default: 18000
+  noAccessAttentionDays:
+    type: integer
+    default: 7
+  noAccessHighDays:
+    type: integer
+    default: 10
+  noAccessImmediateDays:
+    type: integer
+    default: 15
+  minimumGrade:
+    type: number
+    default: 60
+  recoveryMin:
+    type: number
+    default: 40
+  recoveryMax:
+    type: number
+    default: 59.99
+  closingWarningDays:
+    type: integer
+    default: 7
+  autoOpenPanel:
+    type: boolean
+    default: false
+  showFloatingButton:
+    type: boolean
+    default: true
+
+confidence:
+  levels: ["alta", "media", "baixa", "insuficiente"]
+  unknown_display: "Verificar"
+
+activity_metrics:
+  fields: ["expected", "delivered", "corrected", "pending", "missing", "deliveryRate", "correctionRate"]
+  zero_pending_requires:
+    - "rowCoverageComplete"
+    - "unknownRows == 0"
+    - "no positive pending evidence"
+    - "pagination complete"
+    - "no limiting group filter"
+
+grade_tokens:
+  valid_zero: ["0", "0,0", "0.00"]
+  missing: ["", "-", "—", "–", "-1", "Sem nota", "Não avaliado", "Not graded", "No grade"]
+
+security:
+  permissions: ["storage"]
+  prohibited:
+    - "password collection"
+    - "token storage"
+    - "cookie export"
+    - "external analytics"
+    - "automatic message send"
+    - "automatic grade mutation"
+
+test_commands:
+  required:
+    - "npm run test:syntax"
+    - "npm run test:unit"
+    - "npm run validate:manifest"
+  release:
+    - "npm run test:browser"
+
+known_debt:
+  - id: TD-001
+    description: "manifest 2.8.2 e namespace 2.8.0 estão inconsistentes"
+  - id: TD-002
+    description: "README ainda referencia versões anteriores"
+  - id: TD-003
+    description: "faltam fixtures reais anonimizadas"
+  - id: TD-004
+    description: "ui.js está grande e acoplado"

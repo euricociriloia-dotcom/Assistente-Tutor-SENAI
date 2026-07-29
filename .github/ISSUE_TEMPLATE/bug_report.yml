@@ -1,0 +1,52 @@
+name: Erro no Moodle
+about: Relatar leitura, cálculo, interface ou integração incorreta
+body:
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Ambiente
+      options:
+        - ead.fieg.com.br
+        - ead.senai.br
+        - Ambos
+    validations:
+      required: true
+  - type: input
+    id: extension_version
+    attributes:
+      label: Versão da extensão
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Tipo de página
+      placeholder: Curso, participantes, atividade, avaliação, notas ou mensagens
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Resultado atual
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidências anonimizadas
+      description: Não inclua nome, e-mail, telefone, CPF, senha, cookie ou token.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Confirmações
+      options:
+        - label: Removi dados pessoais das evidências.
+          required: true
+        - label: Testei com versões anteriores desativadas.
+          required: true

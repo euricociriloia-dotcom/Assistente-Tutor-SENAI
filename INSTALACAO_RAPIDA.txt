@@ -1,0 +1,23 @@
+ASSISTENTE EAD SENAI V2.8.2
+CENTRAL DE TUTORIA
+
+1. Extraia o arquivo ZIP.
+2. Abra chrome://extensions ou edge://extensions.
+3. Ative o Modo do desenvolvedor.
+4. Clique em Carregar sem compactação.
+5. Selecione a pasta deste projeto.
+6. Desative versões anteriores da extensão.
+7. Entre no Moodle e abra um curso.
+8. Abra o Assistente EaD SENAI.
+9. Acesse a aba Notas.
+10. Clique em Gerar e baixar Excel.
+
+Para uma leitura mais segura:
+
+1. Abra o livro de notas do curso.
+2. Selecione todos os participantes.
+3. Remova filtros de grupo.
+4. Expanda categorias recolhidas.
+5. Abra o assistente e atualize o relatório.
+
+A extensão não envia notas automaticamente. Na correção rápida, ela só preenche campos após prévia e confirmação; salvar no Moodle permanece manual.

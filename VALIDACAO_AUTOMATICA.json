@@ -1,0 +1,21 @@
+{
+  "application": "Assistente EaD SENAI",
+  "version": "2.8.2",
+  "validated_at": "2026-07-29",
+  "checks": {
+    "manifest_json": "ok",
+    "javascript_syntax": "ok",
+    "unit_tests": "ok",
+    "browser_tests": "ok",
+    "quick_import": "CSV, TSV, TXT e XLSX com bloqueio de duplicidade, ambiguidade e faixa de nota",
+    "restricted_hosts": ["https://ead.senai.br/*", "https://ead.fieg.com.br/*"],
+    "permissions": ["storage"],
+    "remote_code": false,
+    "automatic_moodle_submission": false
+  },
+  "important_limits": [
+    "A validacao automatizada usa paginas Moodle simuladas.",
+    "O importador somente preenche campos visiveis apos previa e confirmacao; o salvamento Moodle e manual.",
+    "O HTML Moodle pode variar por tema, permissao, idioma, plugin e versao; leituras incompletas permanecem sinalizadas para conferencia."
+  ]
+}

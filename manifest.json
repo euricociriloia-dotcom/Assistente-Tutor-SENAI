@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Assistente EaD SENAI V2.8.2 - Sempre Visível",
+  "version": "2.8.2",
+  "description": "Central da tutoria sempre visível nos ambientes Moodle SENAI e FIEG, com painel lateral responsivo. A análise acadêmica é ativada quando um curso é identificado.",
+  "minimum_chrome_version": "102",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://ead.senai.br/*",
+    "https://ead.fieg.com.br/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_title": "Abrir Assistente EaD SENAI"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ead.senai.br/*",
+        "https://ead.fieg.com.br/*"
+      ],
+      "css": [
+        "content/styles.css"
+      ],
+      "js": [
+        "content/namespace.js",
+        "content/utils.js",
+        "content/language.js",
+        "content/storage.js",
+        "content/adapters.js",
+        "content/collectors.js",
+        "content/rules.js",
+        "content/exporters.js",
+        "content/assisted-grading.js",
+        "content/communications.js",
+        "content/quick-import.js",
+        "content/ui.js",
+        "content/main.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  }
+}

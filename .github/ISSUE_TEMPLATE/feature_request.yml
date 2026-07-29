@@ -1,0 +1,35 @@
+name: Nova funcionalidade
+about: Propor melhoria para o fluxo do tutor
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema do tutor
+      description: Explique a tarefa real que precisa ser resolvida, não apenas o botão desejado.
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Fluxo esperado
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Dados necessários e páginas de origem
+  - type: dropdown
+    id: profiles
+    attributes:
+      label: Perfil
+      options:
+        - Tutor
+        - Monitor
+        - Coordenação
+        - Mais de um perfil
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Como validar que funcionou
+    validations:
+      required: true
