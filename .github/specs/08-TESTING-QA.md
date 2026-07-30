@@ -93,6 +93,22 @@ Pacote local só pode ser gerado para alunos pendentes quando a tabela de avalia
 
 CSV ou XLSX válido deve preencher somente os campos da página após confirmação. Não pode acionar envio do formulário; aluno ausente, ambíguo, duplicado, sem campo de destino ou com nota fora da faixa deve bloquear todo o lote até correção. A prévia deve identificar cada linha, aluno Moodle, método de correspondência, nota, feedback e motivo de bloqueio.
 
+### QA-013 Cache por curso
+
+Snapshot recente deve ser carregado imediatamente apenas para o mesmo host e `courseId`. Enquanto tiver menos de 15 minutos, abrir o painel não deve iniciar outra coleta; ao vencer, a coleta automática deve ser retomada.
+
+### QA-014 Feedback como correção
+
+Uma linha enviada com texto real em “Comentários de feedback” deve ser contabilizada como corrigida, mesmo com status “Não avaliado”. Linha sem comentário continua pendente quando as demais evidências indicarem avaliação pendente.
+
+### QA-015 Nome com avatar de iniciais
+
+Quando o link de perfil contiver um avatar `.userinitials`, as iniciais não devem ser concatenadas ao nome do aluno em participantes, avaliação ou livro de notas.
+
+### QA-016 Sinalização de nota
+
+Na tabela de notas, valor igual ou acima da média mínima configurada deve ter fundo verde claro, valor abaixo dela deve ter fundo amarelo e ausência de nota reconhecida deve ter fundo vermelho claro. Nota `0` deve permanecer no grupo amarelo.
+
 ## 3. Matriz de ambientes
 
 | Ambiente | Chrome | Edge | Desktop | Tablet | Celular |

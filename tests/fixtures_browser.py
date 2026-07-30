@@ -32,6 +32,7 @@ def main():
         participants = evaluate(page, 'new MAT.adapters.BaseAdapter().extractParticipantRows(document).rows')
         assert len(participants) == 3, participants
         assert participants[0]['lastAccessDays'] == 8, participants
+        assert participants[0]['name'] == 'Ana Exemplo', participants
 
         set_fixture(page, 'ctm_participants.html')
         ctm_participants = evaluate(page, 'new MAT.adapters.BaseAdapter().extractParticipantRows(document).rows')
@@ -55,6 +56,13 @@ def main():
         ctm_rows = evaluate(page, "new MAT.adapters.BaseAdapter().extractAssignmentGradingRows(document, { cmid: 601, name: 'Teste', url: 'https://ead.senai.br/mod/assign/view.php?id=601', gradingUrl: 'https://ead.senai.br/mod/assign/view.php?id=601&action=grading' }).rows")
         assert ctm_rows[0]['grade'] == 0 and ctm_rows[0]['graded'] is True, ctm_rows
         assert ctm_rows[1]['unknown'] is True, ctm_rows
+
+        set_fixture(page, 'feedback_grading.html')
+        feedback_rows = evaluate(page, "new MAT.adapters.BaseAdapter().extractAssignmentGradingRows(document, { cmid: 701, name: 'Teste', url: 'https://ead.senai.br/mod/assign/view.php?id=701', gradingUrl: 'https://ead.senai.br/mod/assign/view.php?id=701&action=grading' }).rows")
+        assert feedback_rows[0]['feedbackPresent'] is True and feedback_rows[0]['graded'] is True, feedback_rows
+        assert feedback_rows[0]['requiresGrading'] is False, feedback_rows
+        assert feedback_rows[0]['name'] == 'Clara Feedback', feedback_rows
+        assert feedback_rows[1]['feedbackPresent'] is False and feedback_rows[1]['requiresGrading'] is True, feedback_rows
 
         set_fixture(page, 'gradebook_multilevel.html')
         gradebook = evaluate(page, "new MAT.adapters.BaseAdapter().extractGradebookReport(document, { id: 900, name: 'Fixture' })")

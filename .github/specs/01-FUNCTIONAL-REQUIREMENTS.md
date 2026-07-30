@@ -22,7 +22,7 @@ O curso deve ser detectado por múltiplas evidências: query string, caminho, cl
 
 ### FR-005 Atualização automática
 
-Ao abrir o painel dentro de um curso, a extensão deve iniciar a análise automaticamente, salvo coleta já em execução.
+Ao abrir o painel dentro de um curso, a extensão deve carregar primeiro o snapshot local isolado por host e `courseId`, quando existir. A análise deve iniciar automaticamente somente se o snapshot estiver ausente, vencido há mais de 15 minutos ou se o tutor acionar `Atualizar análise`. A tela deve informar a data da coleta salva.
 
 ### FR-006 Idioma português
 

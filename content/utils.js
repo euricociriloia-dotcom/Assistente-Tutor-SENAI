@@ -12,6 +12,16 @@
 
   const cleanText = (value = '') => String(value).replace(/\s+/g, ' ').trim();
 
+  const cleanStudentName = (value = '') => {
+    const text = cleanText(value);
+    // Moodle can prepend a two-letter avatar initial to a title-cased name in cached DOM text.
+    const match = text.match(/^([A-ZÀ-Ý]{2})([A-ZÀ-Ý][a-zà-ÿ'-]+)\s+([A-ZÀ-Ý])/);
+    if (!match) return text;
+    const initials = normalizeText(match[1]);
+    const nameInitials = `${normalizeText(match[2][0])}${normalizeText(match[3])}`;
+    return initials === nameInitials ? text.slice(match[1].length) : text;
+  };
+
   const escapeHtml = (value = '') => String(value)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -322,6 +332,7 @@
   MAT.utils = {
     normalizeText,
     cleanText,
+    cleanStudentName,
     escapeHtml,
     absoluteUrl,
     isAllowedMoodleUrl,

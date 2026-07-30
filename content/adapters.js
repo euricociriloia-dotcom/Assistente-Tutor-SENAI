@@ -14,6 +14,14 @@
     || ''
   );
 
+  const profileName = (profileLink, fallbackCell) => {
+    const source = profileLink || fallbackCell;
+    if (!source) return '';
+    const copy = source.cloneNode(true);
+    copy.querySelectorAll('.userinitials, [class*="userinitial"], [data-user-initials], img, picture, svg').forEach((node) => node.remove());
+    return U.cleanStudentName(copy.textContent || source.getAttribute?.('aria-label') || source.textContent || '');
+  };
+
   const tableHeaders = (table) => {
     let cells = [...table.querySelectorAll('thead th, thead td')];
     if (!cells.length) cells = [...table.querySelectorAll('tr:first-child th')];
@@ -338,7 +346,7 @@
         const cells = [...tr.querySelectorAll('th, td')];
         const profileLink = tr.querySelector('a[href*="/user/view.php"], a[href*="/user/profile.php"]');
         const fallbackNameCell = nameIndex >= 0 ? cells[nameIndex] : cells.find((cell) => cell.querySelector('a[href*="/user/"]'));
-        const name = U.cleanText(profileLink?.textContent || fallbackNameCell?.textContent || '');
+        const name = profileName(profileLink, fallbackNameCell);
         if (!name) return null;
         const userId = profileLink ? U.getQueryNumber(profileLink.href, 'id') : null;
         const lastAccessText = lastAccessIndex >= 0 ? U.cleanText(cells[lastAccessIndex]?.textContent) : '';
@@ -482,7 +490,7 @@
         const cells = [...tr.querySelectorAll(':scope > th, :scope > td')];
         const profileLink = tr.querySelector('a[href*="/user/view.php"], a[href*="/user/profile.php"]');
         const nameCell = nameIndex >= 0 ? cells[nameIndex] : cells.find((cell) => cell.querySelector('a[href*="/user/"]'));
-        const name = U.cleanText(profileLink?.textContent || nameCell?.textContent || '');
+        const name = profileName(profileLink, nameCell);
         if (!name) return null;
         const userId = profileLink ? U.getQueryNumber(profileLink.href, 'id') : null;
         const statusText = statusIndex >= 0 ? cellLabel(cells[statusIndex]) : U.cleanText(tr.textContent);
@@ -506,14 +514,17 @@
         const explicitMissing = /nenhuma entrega|nenhuma tentativa|nenhum envio|sem entrega|sem envio|nao enviado|não enviado|no submission|no submissions|not submitted|no attempt/.test(normalizedStatus);
         const explicitSubmitted = /enviado para avaliacao|enviado para avaliação|enviado para correcao|entregue para avaliacao|submetido|submitted for grading|submitted|entregue|envio realizado|finalizado/.test(normalizedStatus);
         const draftOnly = /rascunho|draft/.test(normalizedStatus) && !explicitSubmitted;
-        const explicitGraded = /avaliado|corrigido|avaliacao concluida|nota atribuida|graded|feedback fornecido|feedback provided/.test(normalizedStatus);
         const explicitNeedsGrading = /precisa de avaliacao|necessita de avaliacao|aguardando avaliacao|aguardando correcao|pendente de avaliacao|pendente de correcao|a avaliar|nao avaliado|ungraded|needs grading|requires grading|not graded/.test(normalizedStatus);
+        const explicitGraded = !explicitNeedsGrading && /avaliado|corrigido|avaliacao concluida|nota atribuida|graded|feedback fornecido|feedback provided/.test(normalizedStatus);
         const hasModification = Boolean(modifiedText && !/^-|nunca|never|nao ha|não há/.test(U.normalizeText(modifiedText)));
         const submitted = !explicitMissing && !draftOnly && (explicitSubmitted || fileLinks.length > 0 || hasModification || Boolean(submissionLink && /submitted|submission|entrega|envio/i.test(submissionLink.href + ' ' + submissionLink.textContent)));
-        const graded = !explicitNeedsGrading && (grade !== null || explicitGraded);
+        const feedbackText = feedbackIndex >= 0 ? cellLabel(cells[feedbackIndex]) : '';
+        const normalizedFeedback = U.normalizeText(feedbackText);
+        const feedbackPresent = Boolean(normalizedFeedback && !/^(?:-|nenhum(?: comentario| feedback)?|sem feedback|no feedback|none|not available)$/.test(normalizedFeedback));
+        // A comment recorded in Moodle is evidence that the tutor completed a correction.
+        const graded = grade !== null || explicitGraded || feedbackPresent;
         const missing = explicitMissing;
         const unknown = !submitted && !graded && !missing;
-        const feedbackText = feedbackIndex >= 0 ? cellLabel(cells[feedbackIndex]) : '';
 
         return {
           studentId: userId,
@@ -527,12 +538,12 @@
           missing,
           unknown,
           graded,
-          requiresGrading: explicitNeedsGrading || (submitted && !graded),
+          requiresGrading: !feedbackPresent && (explicitNeedsGrading || (submitted && !graded)),
           grade,
           gradeDisplay: gradeText,
           gradeText,
           feedbackText,
-          feedbackPresent: Boolean(feedbackText),
+          feedbackPresent,
           modifiedText,
           files: fileLinks,
           filePresent: fileLinks.length > 0,
@@ -649,7 +660,7 @@
         const cells = [...tr.querySelectorAll(':scope > th, :scope > td')];
         const profileLink = tr.querySelector('a[href*="/user/view.php"], a[href*="/user/profile.php"]');
         const userCell = tr.querySelector('th.user, th[scope="row"], td.user, [data-region="user"]');
-        const studentName = U.cleanText(profileLink?.textContent || userCell?.textContent || '');
+        const studentName = profileName(profileLink, userCell);
         if (!studentName) return null;
         const studentId = profileLink ? U.getQueryNumber(profileLink.href, 'id') : Number(tr.getAttribute('data-userid') || tr.querySelector('[data-userid]')?.getAttribute('data-userid')) || null;
         const grades = {};

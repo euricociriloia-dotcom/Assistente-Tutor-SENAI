@@ -49,5 +49,11 @@ setTimeout(() => {
   assert.strictEqual(panelCreated, true);
   assert.strictEqual(MAT.state.course.id, null);
   assert.strictEqual(launcher.style.display, 'flex');
+  assert.strictEqual(MAT.main.isSnapshotFresh({ meta: { collectedAt: new Date().toISOString() } }), true);
+  assert.strictEqual(MAT.main.isSnapshotFresh({ meta: { collectedAt: new Date(Date.now() - MAT.main.COURSE_CACHE_MAX_AGE_MS).toISOString() } }), false);
+  const cached = { participants: [{ name: 'ACAna Cecilia da Silva' }], assignments: [{ gradingRows: [{ studentName: 'AGAlinne Gomes' }] }] };
+  MAT.main.normalizeCachedStudentNames(cached);
+  assert.strictEqual(cached.participants[0].name, 'Ana Cecilia da Silva');
+  assert.strictEqual(cached.assignments[0].gradingRows[0].studentName, 'Alinne Gomes');
   console.log('main.test.js: OK');
 }, 0);

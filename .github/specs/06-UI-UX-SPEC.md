@@ -90,6 +90,7 @@ Não duplicar o módulo completo de notas nesta aba.
 - Pesquisa e filtro por situação.
 - Não esconder nota zero.
 - Colunas preservam cabeçalhos hierárquicos.
+- Células de nota usam verde claro para valor igual ou acima da média mínima configurada, amarelo para valor abaixo dela e vermelho claro para ausência de nota reconhecida. Cada célula deve expor o estado também em rótulo acessível.
 
 ## 9. Estados de tela
 

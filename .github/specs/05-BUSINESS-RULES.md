@@ -33,6 +33,8 @@ sem entrega = esperadas - entregues, nunca menor que zero
 
 Se `esperadas` não é conhecida, métricas derivadas devem usar `null` e não zero.
 
+Um comentário de feedback preenchido na linha individual de avaliação é evidência de correção concluída, inclusive se o status textual ainda informar “Não avaliado” ou a nota ainda não estiver visível. Cabeçalho da coluna, valor vazio, hífen e equivalentes não contam como feedback.
+
 ## 4. Confirmação de zero pendências
 
 `pendingKnown = true` somente quando:

@@ -33,6 +33,10 @@ Na aba Notas, a extensão acessa o livro de notas do curso atual e organiza:
 
 A leitura pode percorrer páginas adicionais do livro de notas. As páginas são mescladas pelo identificador ou nome do aluno para evitar duplicidade.
 
+## Cache por curso
+
+Cada atualização salva um snapshot local separado pelo host Moodle e pelo ID do curso. Ao reabrir o mesmo curso, o painel mostra primeiro esse dado salvo. Durante 15 minutos não há nova coleta automática; o tutor pode usar **Atualizar análise** a qualquer momento para consultar o Moodle novamente.
+
 ## Downloads
 
 O módulo permite:
@@ -102,6 +106,7 @@ Para obter o relatório mais completo, abra o livro de notas, selecione todos os
 - Entregas realizadas.
 - Entregas corrigidas.
 - Correções pendentes.
+- Comentários de feedback preenchidos contam como evidência de correção concluída.
 - Entregas não realizadas.
 - Detalhamento por aluno.
 - Verificação conservadora contra falso resultado de ausência de correção.

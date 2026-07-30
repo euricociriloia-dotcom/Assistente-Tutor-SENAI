@@ -54,6 +54,8 @@ Cabeçalhos equivalentes:
 
 Excluir perfis claramente identificados como tutor, professor, editingteacher, teacher, manager ou coordenação quando a lista de alunos for construída.
 
+Ao extrair o nome, ignorar o elemento visual de iniciais do avatar, como `.userinitials`, sem remover o texto real do perfil. O nome normalizado deve ser usado de forma consistente em participantes, avaliações e livro de notas.
+
 ## 6. Atividade e avaliação
 
 Fontes possíveis:

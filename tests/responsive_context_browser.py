@@ -39,8 +39,16 @@ def main():
 
         page.evaluate('''() => {
           window.matRefreshCalls = 0;
-          MAT.main = {refreshAnalysis(){ window.matRefreshCalls += 1; }};
+          MAT.main = {refreshAnalysis(){ window.matRefreshCalls += 1; }, isSnapshotFresh(){ return false; }};
           MAT.state.course = {id: 44, name: 'Curso de teste', url: 'https://ead.senai.br/course/view.php?id=44', environment: 'Moodle de teste'};
+          MAT.ui.closePanel();
+          MAT.ui.openPanel({refresh:true});
+        }''')
+        page.wait_for_timeout(180)
+        assert page.evaluate('window.matRefreshCalls') == 1
+
+        page.evaluate('''() => {
+          MAT.main.isSnapshotFresh = () => true;
           MAT.ui.closePanel();
           MAT.ui.openPanel({refresh:true});
         }''')

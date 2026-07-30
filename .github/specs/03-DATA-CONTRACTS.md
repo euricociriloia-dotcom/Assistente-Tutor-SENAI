@@ -72,6 +72,8 @@ Todos os campos desconhecidos devem usar `null`, string vazia ou estado explíci
   filePresent: boolean | null,
   grade: number | null,
   gradeDisplay: string,
+  feedbackText: string,
+  feedbackPresent: boolean,
   statusText: string,
   profileUrl: string
 }
@@ -235,6 +237,8 @@ Sufixos atuais ou previstos:
 - `checklist`
 - `student_communication_<studentKey>`
 - `moodle_message_draft`
+
+O snapshot de curso é o cache local da última atualização. Sua validade operacional é de 15 minutos, calculada por `snapshot.meta.collectedAt`; ele continua isolado pela chave `host + courseId`.
 
 Rascunhos Moodle usam a chave do curso e um indice sem dados pessoais por host e aluno para permitir o preenchimento na aba de mensagens. O indice deve apontar somente para a chave de storage do rascunho.
 

@@ -7,6 +7,26 @@
   // A análise acadêmica continua disponível somente quando um curso puder ser identificado.
   const isSupportedMoodlePage = () => ['ead.fieg.com.br', 'ead.senai.br'].includes(location.hostname.toLowerCase());
   const canShowAssistant = () => isSupportedMoodlePage();
+  const COURSE_CACHE_MAX_AGE_MS = 15 * 60 * 1000;
+
+  const isSnapshotFresh = (snapshot, now = Date.now()) => {
+    const collectedAt = Date.parse(snapshot?.meta?.collectedAt || '');
+    return Number.isFinite(collectedAt) && now >= collectedAt && now - collectedAt < COURSE_CACHE_MAX_AGE_MS;
+  };
+
+  const normalizeCachedStudentNames = (snapshot) => {
+    const normalizeRecord = (record) => {
+      if (!record || typeof record !== 'object') return;
+      if (typeof record.name === 'string') record.name = MAT.utils.cleanStudentName(record.name);
+      if (typeof record.studentName === 'string') record.studentName = MAT.utils.cleanStudentName(record.studentName);
+    };
+    (snapshot?.participants || []).forEach(normalizeRecord);
+    (snapshot?.students || []).forEach(normalizeRecord);
+    (snapshot?.grades || []).forEach(normalizeRecord);
+    (snapshot?.assignments || []).forEach((assignment) => (assignment.gradingRows || []).forEach(normalizeRecord));
+    (snapshot?.gradebook?.students || []).forEach(normalizeRecord);
+    return snapshot;
+  };
 
   const removeAssistantUi = () => {
     MAT.state.isOpen = false;
@@ -29,6 +49,8 @@
     const globalSettings = await MAT.storage.loadSettings();
     MAT.state.snapshot = MAT.state.course.id ? await MAT.storage.loadSnapshot(MAT.state.course.id) : null;
     MAT.state.gradebook = MAT.state.course.id ? await MAT.storage.loadGradebook(MAT.state.course.id) : null;
+    normalizeCachedStudentNames(MAT.state.snapshot);
+    normalizeCachedStudentNames({ gradebook: MAT.state.gradebook });
     if (!MAT.state.gradebook && MAT.state.snapshot?.gradebook) MAT.state.gradebook = MAT.state.snapshot.gradebook;
 
     let courseConfig = MAT.state.course.id ? await MAT.storage.loadCourseConfig(MAT.state.course.id) : {};
@@ -215,7 +237,7 @@
     if (message?.type === 'MAT_TOGGLE_PANEL' && canShowAssistant()) MAT.ui.togglePanel({ refresh: true });
   });
 
-  MAT.main = { initializeContext, refreshAnalysis, refreshGrades };
+  MAT.main = { initializeContext, refreshAnalysis, refreshGrades, isSnapshotFresh, COURSE_CACHE_MAX_AGE_MS, normalizeCachedStudentNames };
 
   initializeContext().then(() => tryFillMoodleMessageDraft()).catch((error) => console.error('[Assistente EaD] Falha na inicialização', error));
   setInterval(reinitializeIfContextChanged, 1800);

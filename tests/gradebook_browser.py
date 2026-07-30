@@ -81,7 +81,10 @@ def main():
               panelWidth: document.getElementById('mat-panel').getBoundingClientRect().width,
               emailDisplay: getComputedStyle(document.querySelector('.mat-gradebook-email')).display,
               firstItemOffset: document.querySelector('.mat-gradebook-item').getBoundingClientRect().left - document.getElementById('mat-panel').getBoundingClientRect().left,
-              summaryCards: document.querySelectorAll('.mat-grade-summary-grid .mat-card').length
+              summaryCards: document.querySelectorAll('.mat-grade-summary-grid .mat-card').length,
+              high: getComputedStyle(document.querySelector('.mat-grade-high')).backgroundColor,
+              low: getComputedStyle(document.querySelector('.mat-grade-low')).backgroundColor,
+              missing: getComputedStyle(document.querySelector('.mat-grade-missing')).backgroundColor
             }
           };
         }''')
@@ -105,6 +108,9 @@ def main():
         assert result['layout']['emailDisplay'] == 'none', result['layout']
         assert result['layout']['firstItemOffset'] < 260, result['layout']
         assert result['layout']['summaryCards'] == 0, result['layout']
+        assert result['layout']['high'] == 'rgb(232, 247, 239)', result['layout']
+        assert result['layout']['low'] == 'rgb(255, 248, 217)', result['layout']
+        assert result['layout']['missing'] == 'rgb(254, 236, 235)', result['layout']
         page.locator('#mat-panel').screenshot(path=str(ROOT / 'tests' / 'browser_gradebook.png'))
         page.set_viewport_size({'width': 390, 'height': 844})
         mobile_columns = page.locator('.mat-grade-summary-grid').evaluate("node => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length")

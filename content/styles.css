@@ -537,14 +537,21 @@ body.mat-assistant-page-open {
   top: 0 !important;
   z-index: 3 !important;
 }
-.mat-gradebook-table .mat-grade-missing {
+.mat-gradebook-table td.mat-grade-high {
+  background: var(--mat-green-soft) !important;
+  color: var(--mat-green) !important;
+}
+.mat-gradebook-table td.mat-grade-low {
   background: var(--mat-yellow-soft) !important;
   color: var(--mat-yellow) !important;
 }
+.mat-gradebook-table td.mat-grade-missing {
+  background: var(--mat-red-soft) !important;
+  color: var(--mat-red) !important;
+}
 .mat-gradebook-table .mat-grade-total {
-  background: var(--mat-blue-soft) !important;
-  color: var(--mat-blue-dark) !important;
   font-weight: 850 !important;
+  box-shadow: inset 3px 0 0 var(--mat-blue) !important;
 }
 
 .mat-assisted-grading {

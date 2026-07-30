@@ -23,6 +23,8 @@ assert.strictEqual(MAT.utils.parseGrade(''), null);
 assert.strictEqual(MAT.utils.parseGrade('-1'), null);
 assert.strictEqual(MAT.utils.parseGrade('Sem nota'), null);
 assert.strictEqual(MAT.utils.parseGrade('0'), 0);
+assert.strictEqual(MAT.utils.cleanStudentName('ACAna Cecilia da Silva'), 'Ana Cecilia da Silva');
+assert.strictEqual(MAT.utils.cleanStudentName('Acacio Carvalho'), 'Acacio Carvalho');
 assert.strictEqual(MAT.utils.isAllowedMoodleUrl('https://ead.senai.br/course/view.php?id=456'), true);
 assert.strictEqual(MAT.utils.isAllowedMoodleUrl('https://example.com/course/view.php?id=456'), false);
 assert.strictEqual(MAT.utils.isAllowedNavigationUrl('https://wa.me/5562000000000'), true);

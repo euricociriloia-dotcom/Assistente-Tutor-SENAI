@@ -14,10 +14,14 @@ Formato Given/When/Then para validação funcional.
 **Quando** o painel abrir  
 **Então** a interface deve informar “Página inicial do Moodle”, desabilitar a análise e oferecer acesso a Meus cursos.
 
-## AC-003 Atualização ao abrir
+## AC-003 Cache e atualização ao abrir
 
-**Dado** que um curso está identificado  
-**Quando** o usuário abre o painel  
+**Dado** que um curso está identificado e há snapshot daquele mesmo host e curso com menos de 15 minutos
+**Quando** o usuário abre o painel
+**Então** os dados salvos aparecem imediatamente, sem nova coleta automática.
+
+**Dado** que o snapshot está ausente ou vencido
+**Quando** o usuário abre o painel
 **Então** a análise começa automaticamente uma única vez e exibe progresso.
 
 ## AC-004 Painel desktop
@@ -49,6 +53,12 @@ Formato Given/When/Then para validação funcional.
 **Dado** que a tabela de avaliação não foi reconhecida  
 **Quando** o resumo não é suficiente para confirmar zero  
 **Então** a interface deve mostrar “Verificar”.
+
+## AC-012A Comentário de feedback
+
+**Dado** que uma entrega enviada tem texto real na coluna “Comentários de feedback”
+**Quando** a atividade é analisada
+**Então** a entrega deve ser contabilizada como corrigida, ainda que a nota ou o status textual não esteja disponível.
 
 ## AC-013 Nota zero
 

@@ -1,5 +1,9 @@
 # 2.8.2
 
+- A tabela de notas agora destaca valores iguais ou acima da média mínima em verde claro, valores abaixo em amarelo e ausência de nota em vermelho claro.
+- Corrigida a extração de nomes quando o Moodle exibe as iniciais do avatar dentro do link do perfil.
+- Adicionado cache local de snapshot por host e ID do curso: dados salvos são exibidos imediatamente por 15 minutos e a atualização manual continua disponível.
+- Linhas da avaliação com texto real em `Comentários de feedback` passam a ser consideradas corrigidas, mesmo sem nota ou status atualizado.
 - Corrigida a inicialização quando `chrome.storage.local` estiver indisponível temporariamente: a extensão mantém os dados apenas na aba até a API do navegador voltar a responder, sem interromper a análise.
 - Páginas Moodle identificadas em inglês agora solicitam ao próprio ambiente a versão em português (`pt_br`), preservando a URL e os parâmetros da atividade.
 - Importador de notas agora valida duplicidade, faixa de nota e campos de destino antes de preencher, mostra prévia por aluno e bloqueia todo o lote até que os erros sejam corrigidos.

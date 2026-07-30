@@ -226,8 +226,11 @@
     renderAll();
     document.getElementById('mat-refresh')?.focus();
 
-    if (refresh && MAT.state.course?.id && !MAT.state.isCollecting && !MAT.state.isCollectingGrades) {
+    const snapshotIsFresh = MAT.main?.isSnapshotFresh?.(MAT.state.snapshot);
+    if (refresh && MAT.state.course?.id && !MAT.state.isCollecting && !MAT.state.isCollectingGrades && !snapshotIsFresh) {
       window.setTimeout(() => MAT.main?.refreshAnalysis(), 120);
+    } else if (refresh && snapshotIsFresh) {
+      toast('Dados salvos deste curso carregados. Use Atualizar analise para consultar novamente.');
     }
   };
 
@@ -712,7 +715,10 @@
               return `<tr><td class="mat-sticky-name"><strong>${U.escapeHtml(student.studentName)}</strong></td><td class="mat-gradebook-email">${U.escapeHtml(student.email || '-')}</td>${gradebook.items.map((item) => {
                 const entry = student.grades?.[item.key];
                 const missing = entry?.value === null || entry?.value === undefined;
-                return `<td class="mat-gradebook-item ${missing ? 'mat-grade-missing' : item.isCourseTotal ? 'mat-grade-total' : ''}" title="${U.escapeHtml(entry?.display || (missing ? 'Sem nota' : ''))}">${missing ? '-' : formatGrade(entry.value)}</td>`;
+                const tone = missing ? 'mat-grade-missing' : entry.value >= settings.minimumGrade ? 'mat-grade-high' : 'mat-grade-low';
+                const status = missing ? 'Sem nota reconhecida' : entry.value >= settings.minimumGrade ? `Nota igual ou acima de ${settings.minimumGrade}` : `Nota abaixo de ${settings.minimumGrade}`;
+                const title = entry?.display ? `${entry.display}. ${status}` : status;
+                return `<td class="mat-gradebook-item ${tone} ${item.isCourseTotal ? 'mat-grade-total' : ''}" title="${U.escapeHtml(title)}" aria-label="${U.escapeHtml(title)}">${missing ? '-' : formatGrade(entry.value)}</td>`;
               }).join('')}<td class="mat-gradebook-situation">${gradeStatusBadge(situation)}</td></tr>`;
             }).join('') : `<tr><td colspan="${gradebook.items.length + 3}">Nenhum aluno corresponde aos filtros selecionados.</td></tr>`}</tbody>
           </table>
