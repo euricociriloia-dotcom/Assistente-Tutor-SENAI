@@ -1,6 +1,6 @@
 {
   "name": "assistente-ead-senai",
-  "version": "2.8.2",
+  "version": "2.8.3",
   "private": true,
   "description": "Extensão Manifest V3 para acompanhamento da tutoria nos ambientes Moodle SENAI/FIEG.",
   "scripts": {

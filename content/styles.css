@@ -61,6 +61,7 @@
 }
 #mat-launcher:focus-visible { outline: 3px solid rgba(11, 92, 173, .28) !important; outline-offset: 3px !important; }
 #mat-launcher.mat-panel-open { opacity: 0 !important; pointer-events: none !important; }
+#mat-launcher.mat-launcher-passive { opacity: .58 !important; cursor: default !important; }
 #mat-launcher .mat-launcher-icon {
   flex: 0 0 46px !important;
   font-size: 38px !important;

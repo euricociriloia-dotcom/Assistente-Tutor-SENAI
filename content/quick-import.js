@@ -378,5 +378,18 @@
   };
 
   createButton();
-  new MutationObserver(createButton).observe(document.documentElement, { childList: true, subtree: true });
+  if (isGradingPage() && !document.getElementById('mat-quick-import-button')) {
+    let scheduled = false;
+    const observer = new MutationObserver(() => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        createButton();
+        if (document.getElementById('mat-quick-import-button')) observer.disconnect();
+      });
+    });
+    const target = document.querySelector('[role="main"]') || document.body;
+    if (target) observer.observe(target, { childList: true, subtree: true });
+  }
 })();

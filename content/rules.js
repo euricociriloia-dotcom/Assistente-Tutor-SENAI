@@ -154,10 +154,11 @@
     const rowMissing = rows.filter((row) => row.missing).length;
     const rowUnknown = rows.filter((row) => row.unknown).length;
 
+    const activityParticipants = Number.isFinite(assignment.participants) ? assignment.participants : null;
     const expectedCandidates = [
+      activityParticipants,
       hasRows ? rows.length : null,
-      Number.isFinite(assignment.participants) ? assignment.participants : null,
-      defaultStudents > 0 ? defaultStudents : null
+      activityParticipants === null && defaultStudents > 0 ? defaultStudents : null
     ].filter((value) => value !== null);
     const deliveredCandidates = [
       hasRows ? rowDelivered : null,

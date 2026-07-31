@@ -7,10 +7,9 @@
   const headerIndex = (headers, patterns) => headers.findIndex((value) => patterns.some((pattern) => U.normalizeText(value).includes(pattern)));
 
   const cellLabel = (cell) => U.cleanText(
-    cell?.getAttribute?.('data-title')
+    cell?.textContent
     || cell?.getAttribute?.('aria-label')
     || cell?.getAttribute?.('title')
-    || cell?.textContent
     || ''
   );
 

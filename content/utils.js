@@ -77,7 +77,7 @@
     const pathMatch = pathname.match(/\/course\/(?:view(?:\.php)?\/)?(\d+)(?:\/|$)/i);
     if (pathMatch && Number(pathMatch[1]) > 0) return Number(pathMatch[1]);
 
-    const bodyClasses = [...(doc.body?.classList || [])];
+    const bodyClasses = Array.from(doc.body?.classList || []);
     for (const className of bodyClasses) {
       const match = className.match(/^course-(\d+)$/);
       if (match && Number(match[1]) > 0) return Number(match[1]);
@@ -118,6 +118,23 @@
 
     const pathMatch = pathname.match(/^\/course\/(?:view(?:\.php)?\/)?(\d+)(?:\/|$)/i);
     return Boolean(pathMatch && Number(pathMatch[1]) > 0);
+  };
+
+  const isMoodleEditing = (doc = document) => {
+    try {
+      const edit = new URL(location.href).searchParams.get('edit');
+      if (edit === 'on' || edit === '1' || edit === 'true') return true;
+    } catch (_) { /* Fall through to DOM markers. */ }
+    const bodyClasses = Array.from(doc.body?.classList || []);
+    if (bodyClasses.some((className) => /(?:^|[-_])editing(?:$|[-_])|editmode/i.test(className))) return true;
+    return Boolean(doc.querySelector?.('[data-editing="true"], .editing .section, .course-content.editing'));
+  };
+
+  const isMoodleAuthoringPage = (doc = document) => {
+    const pathname = String(location.pathname || '').replace(/\/+$/, '');
+    return isMoodleEditing(doc)
+      || /\/course\/(?:modedit|edit)\.php$/i.test(pathname)
+      || /\/mod\/[^/]+\/(?:modform|edit)\.php$/i.test(pathname);
   };
 
   const parseNumber = (value) => {
@@ -340,6 +357,8 @@
     getQueryNumber,
     parseCourseId,
     isCourseRoute,
+    isMoodleEditing,
+    isMoodleAuthoringPage,
     parseNumber,
     parseGrade,
     parseDate,

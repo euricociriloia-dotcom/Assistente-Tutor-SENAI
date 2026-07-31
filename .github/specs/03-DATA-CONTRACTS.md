@@ -238,7 +238,7 @@ Sufixos atuais ou previstos:
 - `student_communication_<studentKey>`
 - `moodle_message_draft`
 
-O snapshot de curso é o cache local da última atualização. Sua validade operacional é de 15 minutos, calculada por `snapshot.meta.collectedAt`; ele continua isolado pela chave `host + courseId`.
+O snapshot de curso é o cache local da última atualização. Sua validade operacional é de 15 minutos, calculada por `snapshot.meta.collectedAt`; ele continua isolado pela chave `host + courseId`. Snapshot com `schemaVersion` inferior à versão atual da extensão é tratado como vencido e atualizado novamente.
 
 Rascunhos Moodle usam a chave do curso e um indice sem dados pessoais por host e aluno para permitir o preenchimento na aba de mensagens. O indice deve apontar somente para a chave de storage do rascunho.
 

@@ -35,6 +35,8 @@ Se `esperadas` não é conhecida, métricas derivadas devem usar `null` e não z
 
 Um comentário de feedback preenchido na linha individual de avaliação é evidência de correção concluída, inclusive se o status textual ainda informar “Não avaliado” ou a nota ainda não estiver visível. Cabeçalho da coluna, valor vazio, hífen e equivalentes não contam como feedback.
 
+Quando o resumo da atividade informar participantes, esse valor representa os alunos elegíveis da tarefa e prevalece sobre o total geral de participantes do curso. A quantidade de linhas individuais pode elevar esse total apenas quando for maior, pois indica cobertura adicional observada.
+
 ## 4. Confirmação de zero pendências
 
 `pendingKnown = true` somente quando:

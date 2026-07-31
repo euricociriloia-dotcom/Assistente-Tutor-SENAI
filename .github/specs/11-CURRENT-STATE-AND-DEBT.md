@@ -2,7 +2,7 @@
 
 ## Baseline
 
-Versão de pacote: `2.8.2`.
+Versão de pacote: `2.8.3`.
 
 ## Funcionalidades presentes
 

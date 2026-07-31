@@ -54,6 +54,22 @@ assert.strictEqual(activityMetrics.missing, 1);
 assert.strictEqual(activityMetrics.deliveryRate, 67);
 assert.strictEqual(activityMetrics.correctionRate, 50);
 
+const activityScopedCounts = MAT.rules.calculateAssignmentMetrics({
+  participants: 29,
+  submitted: 1,
+  needsGrading: 1,
+  gradingRows: [
+    { submitted: true, graded: false, requiresGrading: true, missing: false, unknown: false },
+    ...Array.from({ length: 28 }, () => ({ submitted: false, graded: false, requiresGrading: false, missing: true, unknown: false }))
+  ],
+  gradingVerification: { confirmedPending: true, confirmedZero: false, rowCoverageComplete: true, confidence: 'alta', status: 'pendencia_confirmada' }
+}, 35);
+assert.strictEqual(activityScopedCounts.expected, 29);
+assert.strictEqual(activityScopedCounts.delivered, 1);
+assert.strictEqual(activityScopedCounts.corrected, 0);
+assert.strictEqual(activityScopedCounts.pending, 1);
+assert.strictEqual(activityScopedCounts.missing, 28);
+
 const unverifiedZero = MAT.rules.calculateAssignmentMetrics({
   participants: 3,
   submitted: 2,

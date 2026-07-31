@@ -8,6 +8,7 @@ const tests = [
   'tests/gradebook_pagination_browser.py',
   'tests/assignment_pagination_browser.py',
   'tests/quick_import_browser.py',
+  'tests/edit_mode_browser.py',
   'tests/communication_browser.py',
   'tests/fixtures_browser.py'
 ];

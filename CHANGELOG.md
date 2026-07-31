@@ -1,5 +1,9 @@
-# 2.8.2
+# 2.8.3
 
+- Em páginas de edição e configuração do Moodle, o Assistente passa a manter somente o launcher passivo e não cria painel, análise, toast ou observadores, evitando qualquer interferência com formulários e modais nativos.
+- Corrigido o comportamento no modo de edição do Moodle: o painel deixa de redimensionar a página nesse estado e o importador não observa alterações de DOM fora da tela de avaliação.
+- Snapshots anteriores à correção de contagem são tratados como vencidos para que a próxima abertura consulte novamente os dados da atividade.
+- Corrigida a contagem de entregas e correções para priorizar os participantes da atividade e não interpretar o atributo estrutural de feedback do Moodle como comentário preenchido.
 - A tabela de notas agora destaca valores iguais ou acima da média mínima em verde claro, valores abaixo em amarelo e ausência de nota em vermelho claro.
 - Corrigida a extração de nomes quando o Moodle exibe as iniciais do avatar dentro do link do perfil.
 - Adicionado cache local de snapshot por host e ID do curso: dados salvos são exibidos imediatamente por 15 minutos e a atualização manual continua disponível.

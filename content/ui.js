@@ -87,16 +87,30 @@
     trapDetailFocus(event);
   };
 
+  const setLauncherPassive = (passive = MAT.state.isMoodleAuthoring) => {
+    const launcher = document.getElementById('mat-launcher');
+    if (!launcher) return;
+    launcher.classList.toggle('mat-launcher-passive', Boolean(passive));
+    launcher.setAttribute('aria-disabled', String(Boolean(passive)));
+    launcher.title = passive ? 'Assistente indisponível durante a edição do Moodle' : 'Abrir Assistente EaD SENAI';
+  };
+
   const makeLauncher = () => {
-    if (document.getElementById('mat-launcher')) return;
+    if (document.getElementById('mat-launcher')) {
+      setLauncherPassive();
+      return;
+    }
     const button = document.createElement('button');
     button.id = 'mat-launcher';
     button.type = 'button';
     button.title = 'Abrir Assistente EaD SENAI';
     button.setAttribute('aria-label', 'Abrir Assistente EaD SENAI');
     button.innerHTML = '<span class="mat-launcher-icon" aria-hidden="true">‹</span><span class="mat-launcher-label">Assistente</span><span class="mat-launcher-count" hidden>0</span>';
-    button.addEventListener('click', () => togglePanel({ refresh: true }));
+    button.addEventListener('click', () => {
+      if (!MAT.state.isMoodleAuthoring) togglePanel({ refresh: true });
+    });
     document.documentElement.appendChild(button);
+    setLauncherPassive();
   };
 
   const makePanel = () => {
@@ -210,8 +224,18 @@
   };
 
   const setPagePushState = (isOpen) => {
-    document.documentElement.classList.toggle('mat-assistant-page-open', Boolean(isOpen));
-    document.body?.classList.toggle('mat-assistant-page-open', Boolean(isOpen));
+    const shouldPushPage = Boolean(isOpen) && !U.isMoodleEditing(document);
+    document.documentElement.classList.toggle('mat-assistant-page-open', shouldPushPage);
+    document.body?.classList.toggle('mat-assistant-page-open', shouldPushPage);
+  };
+
+  const syncPageLayout = () => setPagePushState(MAT.state.isOpen);
+
+  const removePanel = () => {
+    MAT.state.isOpen = false;
+    document.getElementById('mat-panel')?.remove();
+    document.getElementById('mat-toast')?.remove();
+    setPagePushState(false);
   };
 
   const openPanel = ({ refresh = false } = {}) => {
@@ -1207,7 +1231,7 @@
     const gradebook = { course, items: gradebookItems, students: gradebookStudents, courseTotalItem: gradebookItems[2], summary: { itemCount: 3, studentCount: 3, gradedCells: 7, missingCells: 2, studentsWithCourseTotal: 3, studentsWithoutCourseTotal: 0 }, meta: { status: 'ok', collectedAt: new Date().toISOString(), partial: false, confidence: 'alta', sourceUrl: location.href }, diagnostics: { demo: true } };
     const students = MAT.collectors.buildStudents(participants, assignments, grades);
     let snapshot = {
-      schemaVersion: 4,
+      schemaVersion: 5,
       meta: { extensionVersion: MAT.VERSION, collectedAt: new Date().toISOString(), durationMs: 1200, mode: 'complete', environment: course.environment, host: location.hostname, sourcePage: location.href, warnings: ['Dados de demonstração. Não representam o curso real.'] },
       course: { ...course, sections: [{ id: 'section-demo', name: 'UC de demonstração', dates: ['27/07/2026', '05/08/2026'], activityCount: 3, assignmentCount: 2, activities: [{ id: 'cmid:101', cmid: 101, name: 'Situação de Aprendizagem A', moduleType: 'assign', typeLabel: 'Tarefa', url: location.href, isAssignment: true }, { id: 'cmid:102', cmid: 102, name: 'Atividade Avaliativa B', moduleType: 'assign', typeLabel: 'Tarefa', url: location.href, isAssignment: true }, { id: 'resource:1', cmid: 103, name: 'Material complementar', moduleType: 'resource', typeLabel: 'Arquivo', url: location.href, isAssignment: false }] }], activeUcName: MAT.state.settings.activeUcName || 'UC de demonstração', activeUcSectionId: MAT.state.settings.activeUcSectionId || 'section-demo', activeUcEndDate: MAT.state.settings.activeUcEndDate || '2026-08-05' },
       participants, assignments, grades, gradebook, students,
@@ -1224,5 +1248,5 @@
     toast('Demonstração carregada. Atualize para voltar aos dados reais.');
   };
 
-  MAT.ui = { makeLauncher, makePanel, openPanel, closePanel, togglePanel, renderAll, renderView, updateHeader, updateLauncher, showProgress, hideProgress, setBusy, toast, setTab };
+  MAT.ui = { makeLauncher, makePanel, openPanel, closePanel, togglePanel, setLauncherPassive, syncPageLayout, removePanel, renderAll, renderView, updateHeader, updateLauncher, showProgress, hideProgress, setBusy, toast, setTab };
 })();

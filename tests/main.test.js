@@ -49,8 +49,9 @@ setTimeout(() => {
   assert.strictEqual(panelCreated, true);
   assert.strictEqual(MAT.state.course.id, null);
   assert.strictEqual(launcher.style.display, 'flex');
-  assert.strictEqual(MAT.main.isSnapshotFresh({ meta: { collectedAt: new Date().toISOString() } }), true);
-  assert.strictEqual(MAT.main.isSnapshotFresh({ meta: { collectedAt: new Date(Date.now() - MAT.main.COURSE_CACHE_MAX_AGE_MS).toISOString() } }), false);
+  assert.strictEqual(MAT.main.isSnapshotFresh({ schemaVersion: MAT.main.SNAPSHOT_SCHEMA_VERSION, meta: { collectedAt: new Date().toISOString() } }), true);
+  assert.strictEqual(MAT.main.isSnapshotFresh({ schemaVersion: 4, meta: { collectedAt: new Date().toISOString() } }), false);
+  assert.strictEqual(MAT.main.isSnapshotFresh({ schemaVersion: MAT.main.SNAPSHOT_SCHEMA_VERSION, meta: { collectedAt: new Date(Date.now() - MAT.main.COURSE_CACHE_MAX_AGE_MS).toISOString() } }), false);
   const cached = { participants: [{ name: 'ACAna Cecilia da Silva' }], assignments: [{ gradingRows: [{ studentName: 'AGAlinne Gomes' }] }] };
   MAT.main.normalizeCachedStudentNames(cached);
   assert.strictEqual(cached.participants[0].name, 'Ana Cecilia da Silva');

@@ -706,7 +706,7 @@
     const students = buildStudents(participantResult.rows, assignments, gradeResult.rows);
 
     const snapshot = {
-      schemaVersion: 4,
+      schemaVersion: 5,
       meta: {
         extensionVersion: MAT.VERSION,
         collectedAt: new Date().toISOString(),

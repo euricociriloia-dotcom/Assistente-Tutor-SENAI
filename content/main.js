@@ -8,10 +8,14 @@
   const isSupportedMoodlePage = () => ['ead.fieg.com.br', 'ead.senai.br'].includes(location.hostname.toLowerCase());
   const canShowAssistant = () => isSupportedMoodlePage();
   const COURSE_CACHE_MAX_AGE_MS = 15 * 60 * 1000;
+  const SNAPSHOT_SCHEMA_VERSION = 5;
 
   const isSnapshotFresh = (snapshot, now = Date.now()) => {
     const collectedAt = Date.parse(snapshot?.meta?.collectedAt || '');
-    return Number.isFinite(collectedAt) && now >= collectedAt && now - collectedAt < COURSE_CACHE_MAX_AGE_MS;
+    return snapshot?.schemaVersion >= SNAPSHOT_SCHEMA_VERSION
+      && Number.isFinite(collectedAt)
+      && now >= collectedAt
+      && now - collectedAt < COURSE_CACHE_MAX_AGE_MS;
   };
 
   const normalizeCachedStudentNames = (snapshot) => {
@@ -45,8 +49,17 @@
 
     MAT.state.adapter = MAT.adapters.createAdapter();
     MAT.state.course = MAT.state.adapter.detectCourse(document);
+    MAT.state.isMoodleAuthoring = MAT.utils.isMoodleAuthoringPage(document);
 
     const globalSettings = await MAT.storage.loadSettings();
+    MAT.state.settings = globalSettings;
+    MAT.ui.makeLauncher();
+    document.getElementById('mat-launcher').style.display = MAT.state.settings.showFloatingButton ? 'flex' : 'none';
+    if (MAT.state.isMoodleAuthoring) {
+      MAT.ui.removePanel?.();
+      return;
+    }
+
     MAT.state.snapshot = MAT.state.course.id ? await MAT.storage.loadSnapshot(MAT.state.course.id) : null;
     MAT.state.gradebook = MAT.state.course.id ? await MAT.storage.loadGradebook(MAT.state.course.id) : null;
     normalizeCachedStudentNames(MAT.state.snapshot);
@@ -79,8 +92,8 @@
     }
     MAT.state.actions = MAT.state.course.id ? await MAT.storage.loadActions(MAT.state.course.id) : [];
 
-    MAT.ui.makeLauncher();
     MAT.ui.makePanel();
+    MAT.ui.setLauncherPassive?.(false);
     document.getElementById('mat-launcher').style.display = MAT.state.settings.showFloatingButton ? 'flex' : 'none';
     MAT.ui.renderAll();
 
@@ -88,7 +101,7 @@
   };
 
   const refreshAnalysis = async () => {
-    if (MAT.state.isCollecting || MAT.state.isCollectingGrades) return;
+    if (MAT.state.isMoodleAuthoring || MAT.state.isCollecting || MAT.state.isCollectingGrades) return;
     if (!MAT.state.course?.id) {
       MAT.ui.toast('Abra a página de um curso para iniciar a análise.');
       return;
@@ -125,7 +138,7 @@
   };
 
   const refreshGrades = async (downloadFormat = '') => {
-    if (MAT.state.isCollecting || MAT.state.isCollectingGrades) return;
+    if (MAT.state.isMoodleAuthoring || MAT.state.isCollecting || MAT.state.isCollectingGrades) return;
     if (!MAT.state.course?.id) {
       MAT.ui.toast('Abra um curso para emitir o relatório de notas.');
       return;
@@ -222,22 +235,26 @@
   };
 
   let lastContextKey = `${location.pathname}${location.search}`;
+  let lastMoodleAuthoring = MAT.utils.isMoodleAuthoringPage(document);
   const reinitializeIfContextChanged = async () => {
     const contextKey = `${location.pathname}${location.search}`;
     const currentCourseId = MAT.utils.parseCourseId(document) || null;
     const knownCourseId = MAT.state.course?.id || null;
-    if (contextKey !== lastContextKey || currentCourseId !== knownCourseId) {
+    const isMoodleAuthoring = MAT.utils.isMoodleAuthoringPage(document);
+    MAT.ui?.syncPageLayout?.();
+    if (contextKey !== lastContextKey || currentCourseId !== knownCourseId || isMoodleAuthoring !== lastMoodleAuthoring) {
       lastContextKey = contextKey;
+      lastMoodleAuthoring = isMoodleAuthoring;
       await initializeContext();
       await tryFillMoodleMessageDraft();
     }
   };
 
   chrome.runtime.onMessage.addListener((message) => {
-    if (message?.type === 'MAT_TOGGLE_PANEL' && canShowAssistant()) MAT.ui.togglePanel({ refresh: true });
+    if (message?.type === 'MAT_TOGGLE_PANEL' && canShowAssistant() && !MAT.state.isMoodleAuthoring) MAT.ui.togglePanel({ refresh: true });
   });
 
-  MAT.main = { initializeContext, refreshAnalysis, refreshGrades, isSnapshotFresh, COURSE_CACHE_MAX_AGE_MS, normalizeCachedStudentNames };
+  MAT.main = { initializeContext, refreshAnalysis, refreshGrades, isSnapshotFresh, COURSE_CACHE_MAX_AGE_MS, SNAPSHOT_SCHEMA_VERSION, normalizeCachedStudentNames };
 
   initializeContext().then(() => tryFillMoodleMessageDraft()).catch((error) => console.error('[Assistente EaD] Falha na inicialização', error));
   setInterval(reinitializeIfContextChanged, 1800);

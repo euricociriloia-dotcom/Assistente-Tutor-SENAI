@@ -1,4 +1,4 @@
-# Assistente EaD SENAI V2.8.2
+# Assistente EaD SENAI V2.8.3
 
 Extensão para Chrome e Edge destinada ao acompanhamento da tutoria nos ambientes:
 
@@ -11,7 +11,7 @@ O launcher fica disponivel em qualquer pagina dos dois Moodles suportados. A ana
 
 Quando o Moodle entregar uma página marcada em inglês, a extensão solicita a mesma página em português brasileiro (`pt_br`).
 
-A versão 2.8.2 mantém o panorama da Unidade Curricular, o acompanhamento de alunos, a conferência das atividades e o checklist de fechamento. A busca geral de UCs ativas da versão anterior foi retirada e substituída por um módulo de Relatório de Notas do curso aberto.
+A versão 2.8.3 mantém o panorama da Unidade Curricular, o acompanhamento de alunos, a conferência das atividades e o checklist de fechamento. A busca geral de UCs ativas da versão anterior foi retirada e substituída por um módulo de Relatório de Notas do curso aberto.
 
 ## Organização da interface
 

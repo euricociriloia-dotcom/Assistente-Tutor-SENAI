@@ -109,6 +109,14 @@ Quando o link de perfil contiver um avatar `.userinitials`, as iniciais não dev
 
 Na tabela de notas, valor igual ou acima da média mínima configurada deve ter fundo verde claro, valor abaixo dela deve ter fundo amarelo e ausência de nota reconhecida deve ter fundo vermelho claro. Nota `0` deve permanecer no grupo amarelo.
 
+### QA-017 Contagem específica da atividade
+
+Com 29 participantes na atividade, 1 entrega enviada e 1 pendência de avaliação, o panorama deve mostrar 29 esperadas, 1 entregue, 0 corrigidas, 1 para corrigir e 28 sem entrega, mesmo que o curso tenha 35 participantes. O atributo estrutural `data-title` da coluna de feedback não pode ser interpretado como comentário preenchido.
+
+### QA-018 Modo de edição do curso
+
+Com o modo de edição ou configuração do Moodle ativo, a extensão não pode criar painel, toast, análise ou observar mutações do DOM. Apenas o launcher passivo pode permanecer visível e a edição de seções e atividades deve continuar responsiva.
+
 ## 3. Matriz de ambientes
 
 | Ambiente | Chrome | Edge | Desktop | Tablet | Celular |

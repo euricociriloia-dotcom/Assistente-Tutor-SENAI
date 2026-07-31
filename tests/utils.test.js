@@ -14,6 +14,9 @@ assert.strictEqual(MAT.utils.isCourseRoute(), true);
 
 global.location = { href: 'https://ead.senai.br/course/edit.php?id=456', hostname: 'ead.senai.br', pathname: '/course/edit.php', origin: 'https://ead.senai.br' };
 assert.strictEqual(MAT.utils.isCourseRoute(), false);
+assert.strictEqual(MAT.utils.isMoodleEditing({ body: { classList: ['editing'], dataset: {} }, querySelector: () => null }), true);
+assert.strictEqual(MAT.utils.isMoodleEditing({ body: { classList: [], dataset: {} }, querySelector: () => null }), false);
+assert.strictEqual(MAT.utils.isMoodleAuthoringPage({ body: { classList: [], dataset: {} }, querySelector: () => null }), true);
 assert.strictEqual(MAT.utils.parseRelativeDays('2 semanas 3 dias'), 17);
 assert.strictEqual(MAT.utils.parseRelativeDays('Nunca'), 9999);
 assert.strictEqual(MAT.utils.parseNumber('48,5 pontos'), 48.5);

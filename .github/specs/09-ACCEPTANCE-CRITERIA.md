@@ -36,6 +36,12 @@ Formato Given/When/Then para validação funcional.
 **Quando** o painel abre  
 **Então** ele ocupa toda a largura e a página não é empurrada.
 
+## AC-005A Modo de edição
+
+**Dado** que o modo de edição do Moodle está ativo
+**Quando** o tutor abre o assistente
+**Então** a extensão não deve abrir painel, coletar dados nem alterar largura ou rolagem da página Moodle.
+
 ## AC-010 Panorama de atividades
 
 **Dado** uma UC com três atividades, 60 entregas esperadas, 42 entregues e 30 corrigidas  
@@ -59,6 +65,12 @@ Formato Given/When/Then para validação funcional.
 **Dado** que uma entrega enviada tem texto real na coluna “Comentários de feedback”
 **Quando** a atividade é analisada
 **Então** a entrega deve ser contabilizada como corrigida, ainda que a nota ou o status textual não esteja disponível.
+
+## AC-012B Contagem da atividade
+
+**Dado** que o resumo de uma tarefa informa 29 participantes, 1 envio e 1 para avaliar, enquanto o curso possui 35 participantes
+**Quando** a atividade é analisada
+**Então** o panorama deve mostrar 29 esperadas, 1 entregue, 0 corrigidas, 1 para corrigir e 28 sem entrega.
 
 ## AC-013 Nota zero
 
